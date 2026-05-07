@@ -1,0 +1,3 @@
+Sample	fastp_pct_duplication	fastp_pct_adapter
+S1	12.5	0.2
+

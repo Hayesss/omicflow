@@ -1,0 +1,12 @@
+project:
+  name: demo-ripseq
+  species: homo_sapiens
+  samples: samples.tsv
+  output_dir: results
+  profile: local
+  analyses: [ripseq]
+  report_language: zh-CN
+  references:
+    star_index: refs/star_index
+    genome: refs/genome.fa
+

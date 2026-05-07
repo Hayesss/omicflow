@@ -1,0 +1,3 @@
+sample_id	assay	library_strategy	fastq_1	fastq_2	condition	batch	control_id
+OK1	OK-seq	OK-seq	data/OK1_R1.fastq.gz	data/OK1_R2.fastq.gz	treatment	B1	
+

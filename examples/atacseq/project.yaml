@@ -1,0 +1,12 @@
+project:
+  name: demo-atacseq
+  species: homo_sapiens
+  samples: samples.tsv
+  output_dir: results
+  profile: local
+  analyses: [atacseq]
+  report_language: zh-CN
+  references:
+    bowtie2_index: refs/bowtie2/hg38
+    genome: refs/genome.fa
+

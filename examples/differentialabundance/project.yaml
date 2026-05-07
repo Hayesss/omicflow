@@ -1,0 +1,13 @@
+project:
+  name: demo-differentialabundance
+  species: homo_sapiens
+  samples: samples.tsv
+  output_dir: results
+  profile: local
+  analyses: [differentialabundance]
+  report_language: zh-CN
+  references:
+    matrix: data/counts.tsv
+    annotation: refs/genes.gtf
+    gene_sets: refs/msigdb.gmt
+

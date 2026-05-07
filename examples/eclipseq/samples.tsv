@@ -1,0 +1,3 @@
+sample_id	assay	library_strategy	fastq_1	fastq_2	condition	batch	control_id
+ECLIP1	eCLIP	eCLIP-seq	data/ECLIP1_R1.fastq.gz	data/ECLIP1_R2.fastq.gz	RBP	B1	Input1
+

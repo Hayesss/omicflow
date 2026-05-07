@@ -1,0 +1,11 @@
+project:
+  name: demo-proteomics
+  species: homo_sapiens
+  samples: samples.tsv
+  output_dir: results
+  profile: local
+  analyses: [proteomics]
+  report_language: zh-CN
+  references:
+    database: refs/uniprot_human.fasta
+

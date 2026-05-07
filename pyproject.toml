@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "omicsflow"
+version = "0.1.0"
+description = "Pixi-native multi-omics workflow platform inspired by nf-core conventions."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+omicsflow = "omicsflow.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/omicsflow"]
+

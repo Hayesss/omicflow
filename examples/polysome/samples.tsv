@@ -1,0 +1,3 @@
+sample_id	assay	library_strategy	fastq_1	fastq_2	condition	batch	control_id	fraction
+POLY1	polysome	polysome-profiling	data/POLY1_R1.fastq.gz	data/POLY1_R2.fastq.gz	treatment	B1		heavy
+

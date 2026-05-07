@@ -1,0 +1,4 @@
+sample_id	assay	library_strategy	fastq_1	fastq_2	condition	batch	control_id
+C1	ChIP	ChIP-seq	data/C1_R1.fastq.gz	data/C1_R2.fastq.gz	H3K27ac	B1	Input1
+Input1	ChIP	ChIP-seq	data/Input1_R1.fastq.gz	data/Input1_R2.fastq.gz	input	B1	
+

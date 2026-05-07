@@ -1,0 +1,12 @@
+project:
+  name: demo-cutandrun
+  species: homo_sapiens
+  samples: samples.tsv
+  output_dir: results
+  profile: local
+  analyses: [cutandrun]
+  report_language: zh-CN
+  references:
+    bowtie2_index: refs/bowtie2/hg38
+    spikein_index: refs/bowtie2/ecoli
+

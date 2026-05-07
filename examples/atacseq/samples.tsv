@@ -1,0 +1,4 @@
+sample_id	assay	library_strategy	fastq_1	fastq_2	condition	batch	control_id
+A1	ATAC	ATAC-seq	data/A1_R1.fastq.gz	data/A1_R2.fastq.gz	treatment	B1	
+A2	ATAC	ATAC-seq	data/A2_R1.fastq.gz	data/A2_R2.fastq.gz	control	B1	
+

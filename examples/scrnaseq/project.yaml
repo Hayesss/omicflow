@@ -1,0 +1,11 @@
+project:
+  name: demo-scrnaseq
+  species: homo_sapiens
+  samples: samples.tsv
+  output_dir: results
+  profile: local
+  analyses: [scrnaseq]
+  report_language: zh-CN
+  references:
+    transcriptome: refs/kb/hg38.idx
+

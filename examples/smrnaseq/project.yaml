@@ -1,0 +1,12 @@
+project:
+  name: demo-smrnaseq
+  species: homo_sapiens
+  samples: samples.tsv
+  output_dir: results
+  profile: local
+  analyses: [smrnaseq]
+  report_language: zh-CN
+  references:
+    bowtie_index: refs/bowtie/mirbase
+    mirbase: refs/mirbase.gff3
+

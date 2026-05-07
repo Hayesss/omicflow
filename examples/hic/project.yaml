@@ -1,0 +1,12 @@
+project:
+  name: demo-hic
+  species: homo_sapiens
+  samples: samples.tsv
+  output_dir: results
+  profile: local
+  analyses: [hic]
+  report_language: zh-CN
+  references:
+    bwa_index: refs/bwa/hg38
+    genome: refs/genome.fa
+

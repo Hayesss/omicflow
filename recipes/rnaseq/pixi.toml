@@ -1,0 +1,22 @@
+[project]
+name = "omicsflow-rnaseq"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64", "osx-arm64", "osx-64"]
+
+[dependencies]
+fastp = "*"
+fastqc = "*"
+star = "*"
+salmon = "*"
+subread = "*"
+samtools = "*"
+stringtie = "*"
+multiqc = "*"
+
+[tasks]
+build_index = { cmd = "mkdir -p $outdir && STAR --runThreadN ${OMICSFLOW_THREADS:-8} --runMode genomeGenerate --genomeDir $outdir --genomeFastaFiles $genome --sjdbGTFfile $gtf && cp $gtf $outdir/genes.gtf && PYTHONPATH=src python -m omicsflow.indexing rnaseq $genome $gtf $outdir", args = ["genome", "gtf", "outdir"] }
+quality_control = { cmd = "mkdir -p $outdir/qc && fastp -i $read1 -I $read2 -o $outdir/qc/${sample}_R1.fastq.gz -O $outdir/qc/${sample}_R2.fastq.gz -h $outdir/qc/${sample}.fastp.html -j $outdir/qc/${sample}.fastp.json && fastqc $outdir/qc/${sample}_R1.fastq.gz $outdir/qc/${sample}_R2.fastq.gz -o $outdir/qc", args = ["sample", "read1", "read2", "index", "outdir"] }
+mapping = { cmd = "mkdir -p $outdir/mapping && STAR --genomeDir $index --readFilesIn $outdir/qc/${sample}_R1.fastq.gz $outdir/qc/${sample}_R2.fastq.gz --readFilesCommand zcat --outSAMtype BAM SortedByCoordinate --outFileNamePrefix $outdir/mapping/${sample}.", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "quality_control", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }
+process_results = { cmd = "mkdir -p $outdir/counts && samtools index $outdir/mapping/${sample}.Aligned.sortedByCoord.out.bam && samtools flagstat $outdir/mapping/${sample}.Aligned.sortedByCoord.out.bam > $outdir/mapping/${sample}.flagstat.txt && featureCounts -a ${index}/genes.gtf -o $outdir/counts/${sample}.counts.txt $outdir/mapping/${sample}.Aligned.sortedByCoord.out.bam", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "mapping", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }
+multiqc_report = { cmd = "mkdir -p $outdir/multiqc && multiqc $outdir -o $outdir/multiqc", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "process_results", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }
+run_pipeline = { cmd = "PYTHONPATH=src python -m omicsflow.task_runner rnaseq run_pipeline $sample $read1 $read2 $index $outdir", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "multiqc_report", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }

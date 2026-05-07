@@ -1,0 +1,4 @@
+Geneid	S1
+GENE1	42
+GENE2	8
+

@@ -1,0 +1,20 @@
+[project]
+name = "omicsflow-scrnaseq"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64", "osx-arm64", "osx-64"]
+
+[dependencies]
+fastp = "*"
+kb-python = "*"
+samtools = "*"
+scanpy = "*"
+anndata = "*"
+multiqc = "*"
+
+[tasks]
+build_index = { cmd = "mkdir -p $outdir && kb ref -i $outdir/transcriptome.idx -g $outdir/transcriptome.idx.t2g -f1 $outdir/cdna.fa $genome $gtf && PYTHONPATH=src python -m omicsflow.indexing scrnaseq $genome $gtf $outdir", args = ["genome", "gtf", "outdir"] }
+quality_control = { cmd = "mkdir -p $outdir/qc && fastp -i $read1 -I $read2 -o $outdir/qc/${sample}_R1.fastq.gz -O $outdir/qc/${sample}_R2.fastq.gz -h $outdir/qc/${sample}.fastp.html -j $outdir/qc/${sample}.fastp.json", args = ["sample", "read1", "read2", "index", "outdir"] }
+mapping = { cmd = "mkdir -p $outdir/matrix && kb count -i $index -g ${index}.t2g -x 10xv3 -o $outdir/matrix $outdir/qc/${sample}_R1.fastq.gz $outdir/qc/${sample}_R2.fastq.gz", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "quality_control", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }
+process_results = { cmd = "mkdir -p $outdir/summary && python -c \"import json; json.dump({'sample': '$sample', 'matrix': '$outdir/matrix'}, open('$outdir/summary/${sample}.matrix_summary.json', 'w'))\"", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "mapping", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }
+multiqc_report = { cmd = "mkdir -p $outdir/multiqc && multiqc $outdir -o $outdir/multiqc", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "process_results", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }
+run_pipeline = { cmd = "PYTHONPATH=src python -m omicsflow.task_runner scrnaseq run_pipeline $sample $read1 $read2 $index $outdir", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "multiqc_report", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }

@@ -1,0 +1,26 @@
+[project]
+name = "omicsflow-proteomics"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64", "osx-arm64", "osx-64"]
+
+[dependencies]
+openms = "*"
+pyteomics = "*"
+pandas = "*"
+multiqc = "*"
+python = ">=3.11"
+
+[feature.downstream.dependencies]
+msstats = "*"
+
+[environments]
+default = []
+downstream = ["downstream"]
+
+[tasks]
+build_index = { cmd = "PYTHONPATH=src python -m omicsflow.indexing proteomics $genome $gtf $outdir", args = ["genome", "gtf", "outdir"] }
+quality_control = { cmd = "PYTHONPATH=src python -m omicsflow.task_runner proteomics quality_control $sample $read1 $read2 $index $outdir", args = ["sample", "read1", "read2", "index", "outdir"] }
+mapping = { cmd = "PYTHONPATH=src python -m omicsflow.task_runner proteomics mapping $sample $read1 $read2 $index $outdir", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "quality_control", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }
+process_results = { cmd = "PYTHONPATH=src python -m omicsflow.task_runner proteomics process_results $sample $read1 $read2 $index $outdir", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "mapping", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }
+multiqc_report = { cmd = "mkdir -p $outdir/multiqc && multiqc $outdir -o $outdir/multiqc || PYTHONPATH=src python -m omicsflow.task_runner proteomics multiqc_report $sample $read1 $read2 $index $outdir", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "process_results", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }
+run_pipeline = { cmd = "PYTHONPATH=src python -m omicsflow.task_runner proteomics run_pipeline $sample $read1 $read2 $index $outdir", args = ["sample", "read1", "read2", "index", "outdir"], depends-on = [{ task = "multiqc_report", args = ["$sample", "$read1", "$read2", "$index", "$outdir"] }] }

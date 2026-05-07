@@ -1,0 +1,5 @@
+100 + 0 in total (QC-passed reads + QC-failed reads)
+90 + 0 mapped (90.00% : N/A)
+80 + 0 properly paired (80.00% : N/A)
+5 + 0 duplicates
+

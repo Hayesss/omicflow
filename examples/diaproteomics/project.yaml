@@ -1,0 +1,12 @@
+project:
+  name: demo-diaproteomics
+  species: homo_sapiens
+  samples: samples.tsv
+  output_dir: results
+  profile: local
+  analyses: [diaproteomics]
+  report_language: zh-CN
+  references:
+    library: refs/spectral_library.tsv
+    database: refs/uniprot_human.fasta
+

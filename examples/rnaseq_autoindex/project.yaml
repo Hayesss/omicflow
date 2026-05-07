@@ -1,0 +1,15 @@
+project:
+  name: demo-rnaseq-autoindex
+  species: homo_sapiens
+  samples: samples.tsv
+  output_dir: results
+  profile: local
+  analyses: [rnaseq]
+  report_language: zh-CN
+  references:
+    genome: refs/genome.fa
+    gtf: refs/genes.gtf
+  index:
+    build: true
+    outdir: results/indexes/rnaseq_star
+

@@ -1,0 +1,4 @@
+sample_id	assay	library_strategy	fastq_1	fastq_2	condition	batch	control_id
+S1	RNA	RNA-seq	data/S1_R1.fastq.gz	data/S1_R2.fastq.gz	treatment	B1	
+S2	RNA	RNA-seq	data/S2_R1.fastq.gz	data/S2_R2.fastq.gz	control	B1	
+
